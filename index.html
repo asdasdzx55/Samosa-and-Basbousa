@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو سمبوسة وبسبوسة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+
+        :root {
+            --primary-yellow: #fcd34d; /* أصفر */
+            --primary-orange: #fbbf24; /* برتقالي ذهبي */
+            --primary-red: #b91c1c;    /* أحمر غامق */
+            --accent-color: #7f1d1d;   /* نبيتي غامق */
+            --text-light: #fffbeb;     /* أبيض كريمي */
+            --text-dark: #450a0a;      /* بني غامق */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .menu-container {
+            background-color: var(--primary-yellow);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- القسم العلوي (الأصفر) --- */
+        .header-section {
+            background: radial-gradient(circle, var(--primary-yellow) 0%, var(--primary-orange) 100%);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        /* زخرفة خلفية بسيطة */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #000 10px, #000 11px);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.4);
+            animation: bounceIn 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        /* أسعار الأحجام */
+        .sizes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* الأحجام الكبيرة تأخذ مساحة أكبر */
+        .sizes-grid .large-item {
+            grid-column: span 3; /* يمتد على كامل العرض */
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .size-box {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 8px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+            animation: popIn 0.5s ease-out backwards;
+        }
+
+        .size-box:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+        }
+
+        .size-name {
+            display: block;
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--accent-color);
+        }
+
+        .size-price {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--primary-red);
+        }
+
+        /* العرض الخاص */
+        .special-offer {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px;
+            margin: 20px -20px -40px -20px; /* تمدد للأطراف */
+            transform: rotate(-2deg);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            border-top: 4px dashed white;
+            border-bottom: 4px dashed white;
+            animation: pulse 2s infinite;
+            z-index: 10;
+            position: relative;
+        }
+
+        .special-offer h3 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* --- القسم السفلي (الأحمر) --- */
+        .menu-body {
+            background-color: var(--primary-red);
+            padding: 50px 20px 30px 20px;
+            color: var(--text-light);
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: -20px; /* تداخل مع القسم العلوي */
+            position: relative;
+            z-index: 5;
+        }
+
+        .category {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        /* تأخير ظهور الأقسام */
+        .category:nth-child(1) { animation-delay: 0.2s; }
+        .category:nth-child(2) { animation-delay: 0.4s; }
+        .category:nth-child(3) { animation-delay: 0.6s; }
+        .category:nth-child(4) { animation-delay: 0.8s; }
+
+        .category-title {
+            background-color: var(--primary-orange);
+            color: var(--text-dark);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            transition: padding-right 0.3s;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item:hover {
+            padding-right: 10px;
+            color: var(--primary-yellow);
+        }
+
+        .item::before {
+            content: '•';
+            color: var(--primary-yellow);
+            margin-left: 10px;
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #991b1b;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(-2deg) scale(1.02); }
+            100% { transform: rotate(-2deg) scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <!-- القسم العلوي الأصفر -->
+        <div class="header-section">
+            <div class="bg-pattern"></div>
+            
+            <h1>سمبوسـة</h1>
+            <div class="subtitle">و بسبوســـة</div>
+
+            <!-- شبكة الأسعار -->
+            <div class="sizes-grid">
+                <div class="size-box" style="animation-delay: 0.1s">
+                    <span class="size-name">صغير</span>
+                    <span class="size-price">20</span>
+                </div>
+                <div class="size-box" style="animation-delay: 0.2s">
+                    <span class="size-name">وسط</span>
+                    <span class="size-price">30</span>
+                </div>
+                <div class="size-box" style="animation-delay: 0.3s">
+                    <span class="size-name">كبير</span>
+                    <span class="size-price">40</span>
+                </div>
+                
+                <div class="large-item">
+                    <div class="size-box" style="background-color: #fff; border-color: #b91c1c; animation-delay: 0.4s; flex: 1;">
+                        <span class="size-name">حجم سوبر</span>
+                        <span class="size-price">60</span>
+                    </div>
+                    <div class="size-box" style="background-color: #fff; border-color: #b91c1c; animation-delay: 0.5s; flex: 1;">
+                        <span class="size-name">حجم جامبو</span>
+                        <span class="size-price">80</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العرض الخاص -->
+            <div class="special-offer">
+                <h3>رجع الفلاير واحصل على قطعة مجانية! 🎁</h3>
+            </div>
+        </div>
+
+        <!-- القسم السفلي الأحمر -->
+        <div class="menu-body">
+
+            <!-- الدجاج -->
+            <div class="category">
+                <div class="category-title">🐓 الدجاج (فراخ)</div>
+                <ul class="item-list">
+                    <li class="item">فراخ شاورما سوري</li>
+                    <li class="item">فراخ مسخن بالتتبيله السورية</li>
+                    <li class="item">فراخ بالكاري</li>
+                    <li class="item">فراخ مكسيكانو</li>
+                </ul>
+            </div>
+
+            <!-- اللحوم -->
+            <div class="category">
+                <div class="category-title">🥩 اللحوم</div>
+                <ul class="item-list">
+                    <li class="item">لحمه شاورما سوري</li>
+                    <li class="item">لحمه حواوشي تتبيله سورية</li>
+                    <li class="item">لحمه بالجبنة</li>
+                    <li class="item">لحمه بالخضره والتوابل الهندية</li>
+                    <li class="item">لحمه بالمشروم سبايسي</li>
+                </ul>
+            </div>
+
+            <!-- الجبن والبيتزا -->
+            <div class="category">
+                <div class="category-title">🧀 الجبن والبيتزا</div>
+                <ul class="item-list">
+                    <li class="item">جبنه مشكل</li>
+                    <li class="item">جبنه سوري</li>
+                    <li class="item">جبنه كيري بالزعتر والأعشاب</li>
+                    <li class="item">جبنه كيري بالبسطرمة</li>
+                    <li class="item">بيتزا الفصول الأربعة</li>
+                </ul>
+            </div>
+
+            <!-- الحلو -->
+            <div class="category">
+                <div class="category-title">🍫 الحلو (شوكولاتة وبسبوسة)</div>
+                <ul class="item-list">
+                    <li class="item">شوكولاته نوتيلا بالبندق</li>
+                    <li class="item">شوكولاته بالبندق</li>
+                    <li class="item">قشطه بالعسل وعين الجمل</li>
+                    <li class="item">قشطه بالفراوله وعين الجمل</li>
+                    <li class="item">بسبوسه فسدق</li>
+                    <li class="item">بسبوسه لوز</li>
+                </ul>
+            </div>
+
+        </div>
+        
+        <div class="footer">
+            صنع بكل حب ❤️ | صحتين وعافية
+        </div>
+    </div>
+
+</body>
+</html>
+
